@@ -1,0 +1,80 @@
+TASK 1 :
+
+• Task : created a GitHub repository
+• What I did: I went to GitHub page and clicked new repository and then added a readme file.
+• Settings or values used: none
+• Problems and fixes: none
+• Result: a new GitHub repo was created with BSCS26082_ICT_progect name
+
+TASK 2 : 
+
+• Task : Creating txt file
+• What I did: just created a txt file and put these condition
+• Problems and fixes:none
+• Result: what worked at the end
+
+TASK 3 :
+• Task : groq account an created
+• What I did: I went to website and created new account
+• Settings or values used: default settings
+• Problems and fixes: none
+• Result: got api key at the end 
+
+
+TASK 4 :
+• Task : Pinecone account an created and getting api
+• What I did: I went to website and created new account
+• Settings or values used: same given as in notebook
+• Problems and fixes: none
+• Result: got api key at the end 
+
+
+TASK 5 :
+• Task : cloudflare account an created
+• What I did: I went to website and created new account
+• Settings or values used: no settings changed all are default
+• Problems and fixes: none
+• Result: got api key at the end 
+
+TASK 6 :
+• Task : Upload the given notebook and make changes
+• What I did: I used the same notebook uploaded it and changed the asked values like adding API keys and account ID/ I did that
+• Settings or values used: the same size of chunks given, i used that
+• Problems and fixes: none
+• Result: got a notebook that have api keys and account id. That gives my own notebooks
+
+
+
+TASK 7 : 
+• Task : Pass the PDF and create the embeddings
+• What I did: I uploaded the pdf which was given in the lab. Used it to train the model, I gave the notebook the pdf and it made embeddings out of it
+• Problems and fixes: none
+• Result: The embeddings were successfully created
+
+
+TASK 8 :
+
+• Task : write your own system prompt.
+• What I did: I wrote my own system prompt and defined the perimeters for chatbot to answer the questions
+• Settings or values used: Asked it to use professional tone, give short answers, gave it instructions like u are a highly trained model on this data etc
+• Problems and fixes: none
+• Result: The model answered according to given prompt
+
+
+
+TASK 9 :
+
+• Task : Create 3 indexes with different chunk settings
+• What I did: changes the chunk numbers like changed the values of chunks that are to be created. The indexes were created to check the answer of the model and how the  model acted on it and that's what it did.
+• Settings or values used: For small chunk size used 200 as chunk value and named it bscs26082-chunk200 and for 500 used same name with 500 and for 1000 bscs26082-chunk1000
+• Problems and fixes: none
+• Result: The model acted differently for each value of chunk that was given to it and the no of chunks into which the PDF was divided into.
+
+
+TASK 10 :
+
+• Task : Create a report file and compare the results
+• What I did: Compared the results for each of the chunk values which were given to it and compared a result and created a report file 
+• Settings or values used: none
+• Problems and fixes: none
+• Result: The report file was created. It consisted of the models chunk values it results and questions asked to it and the system prompt which was given to it and the comparison of the 
