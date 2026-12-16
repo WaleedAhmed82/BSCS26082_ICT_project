@@ -141,6 +141,12 @@ Findings :
 
 
 
+LAB 15 : 
+
+
+    Asked Antigravity to create a website that is mostly Minecraft based with memens in it. Gave it a picture as reference and asked it to create the changes like torches and adding animation to the fire in the background. Adding the boxes styles in the chat menu replaced the fonts, replaced the logo on the top and made some other changes. 
+Replaced the cursor of the mouse to move as a torch light. 
+
 
 
 
