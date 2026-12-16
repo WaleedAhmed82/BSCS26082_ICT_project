@@ -1,73 +1,95 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PDF Chatbot</title>
-  <style>
-    body { font-family: Arial, sans-serif; max-width: 600px; margin: 20px auto; padding: 0 10px; }
-    #chat { border: 1px solid #ccc; height: 400px; overflow-y: auto; padding: 10px; margin-bottom: 10px; }
-    .msg { margin: 8px 0; padding: 8px 10px; border-radius: 6px; white-space: pre-wrap; }
-    .user { background: #d9ecff; text-align: right; }
-    .bot { background: #f0f0f0; }
-    #row { display: flex; gap: 8px; }
-    #input { flex: 1; padding: 8px; }
-    button { padding: 8px 16px; }
-  </style>
+  <title>Chatbot // Zero Cap Q&amp;A</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/vt323@5/index.css">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="script.js?v=2" defer></script>
 </head>
 <body>
-  <h2>PDF Chatbot</h2>
-  <div id="chat"></div>
-  <div id="row">
-    <input id="input" placeholder="Ask a question about the PDF...">
-    <button id="send">Send</button>
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop-grid"></div>
+    <div class="dungeon"><svg class="dungeon-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><defs><pattern id="brick" width="120" height="70" patternUnits="userSpaceOnUse"><rect width="120" height="70" fill="#1c1510"/><g fill="#5c4d3d"><rect x="3" y="3" width="114" height="29" rx="4"/><rect x="-57" y="38" width="114" height="29" rx="4"/><rect x="63" y="38" width="114" height="29" rx="4"/></g></pattern><radialGradient id="fire"><stop offset="0" stop-color="#ffb347" stop-opacity=".9"/><stop offset="1" stop-color="#ff7a00" stop-opacity="0"/></radialGradient></defs><rect width="1440" height="900" fill="url(#brick)"/><g fill="#6f6252" stroke="#2b231b" stroke-width="5"><path d="M540 900V300h60v-50h40v50h50v-50h40v50h50v-50h40v50h60v600z"/></g><path d="M18 900V475.0a117.0 117.0 0 0 1 234 0V900z" fill="#8a7a66" stroke="#2b231b" stroke-width="5"/><path d="M40 900V475.0a95.0 95.0 0 0 1 190 0V900z" fill="#0b0806"/><g stroke="#4d4338" stroke-width="7"><path d="M70 410V900"/><path d="M104 410V900"/><path d="M138 410V900"/><path d="M172 410V900"/><path d="M206 410V900"/><path d="M40 535.0h190M40 665.0h190"/></g><path d="M1188 900V475.0a117.0 117.0 0 0 1 234 0V900z" fill="#8a7a66" stroke="#2b231b" stroke-width="5"/><path d="M1210 900V475.0a95.0 95.0 0 0 1 190 0V900z" fill="#0b0806"/><g stroke="#4d4338" stroke-width="7"><path d="M1240 410V900"/><path d="M1274 410V900"/><path d="M1308 410V900"/><path d="M1342 410V900"/><path d="M1376 410V900"/><path d="M1210 535.0h190M1210 665.0h190"/></g><path d="M608 900V560.0a112.0 112.0 0 0 1 224 0V900z" fill="#8a7a66" stroke="#2b231b" stroke-width="5"/><path d="M630 900V560.0a90.0 90.0 0 0 1 180 0V900z" fill="#0b0806"/><g stroke="#4d4338" stroke-width="7"><path d="M660 500V900"/><path d="M694 500V900"/><path d="M728 500V900"/><path d="M762 500V900"/><path d="M796 500V900"/><path d="M630 620.0h180M630 750.0h180"/></g><g><rect x="290" y="90" width="70" height="810" fill="#7d6e5b"/><g stroke="#2b231b" stroke-width="4"><path d="M290 150h70"/><path d="M290 240h70"/><path d="M290 330h70"/><path d="M290 420h70"/><path d="M290 510h70"/><path d="M290 600h70"/><path d="M290 690h70"/><path d="M290 780h70"/><path d="M290 870h70"/></g><rect x="276" y="70" width="98" height="34" fill="#9a8870"/><rect x="276" y="866" width="98" height="34" fill="#9a8870"/></g><g><rect x="1080" y="90" width="70" height="810" fill="#7d6e5b"/><g stroke="#2b231b" stroke-width="4"><path d="M1080 150h70"/><path d="M1080 240h70"/><path d="M1080 330h70"/><path d="M1080 420h70"/><path d="M1080 510h70"/><path d="M1080 600h70"/><path d="M1080 690h70"/><path d="M1080 780h70"/><path d="M1080 870h70"/></g><rect x="1066" y="70" width="98" height="34" fill="#9a8870"/><rect x="1066" y="866" width="98" height="34" fill="#9a8870"/></g><g transform="translate(440 330)"><circle r="70" fill="url(#fire)"/><path d="M-7 14h14l-4 46h-6z" fill="#6b4a2b"/><path class="flame" d="M0-30C16-10 14 10 0 16C-14 10-16-8 0-30z" fill="#ff9d2e"/><path class="flame" d="M0-12C8 0 6 9 0 12C-6 9-8 0 0-12z" fill="#ffe27a"/></g><g transform="translate(1000 330)"><circle r="70" fill="url(#fire)"/><path d="M-7 14h14l-4 46h-6z" fill="#6b4a2b"/><path class="flame" d="M0-30C16-10 14 10 0 16C-14 10-16-8 0-30z" fill="#ff9d2e"/><path class="flame" d="M0-12C8 0 6 9 0 12C-6 9-8 0 0-12z" fill="#ffe27a"/></g><g transform="translate(130 240)"><circle r="70" fill="url(#fire)"/><path d="M-7 14h14l-4 46h-6z" fill="#6b4a2b"/><path class="flame" d="M0-30C16-10 14 10 0 16C-14 10-16-8 0-30z" fill="#ff9d2e"/><path class="flame" d="M0-12C8 0 6 9 0 12C-6 9-8 0 0-12z" fill="#ffe27a"/></g><g transform="translate(1310 240)"><circle r="70" fill="url(#fire)"/><path d="M-7 14h14l-4 46h-6z" fill="#6b4a2b"/><path class="flame" d="M0-30C16-10 14 10 0 16C-14 10-16-8 0-30z" fill="#ff9d2e"/><path class="flame" d="M0-12C8 0 6 9 0 12C-6 9-8 0 0-12z" fill="#ffe27a"/></g><g transform="translate(450 840)" fill="#e8dcc0"><circle r="24"/><rect x="-13" y="14" width="26" height="18" rx="4"/><g fill="#120d09"><circle cx="-9" cy="2" r="7"/><circle cx="9" cy="2" r="7"/><path d="M0 9l-4 9h8z"/></g></g><g transform="translate(505 852)" fill="#e8dcc0"><circle r="24"/><rect x="-13" y="14" width="26" height="18" rx="4"/><g fill="#120d09"><circle cx="-9" cy="2" r="7"/><circle cx="9" cy="2" r="7"/><path d="M0 9l-4 9h8z"/></g></g><g transform="translate(975 845)" fill="#e8dcc0"><circle r="24"/><rect x="-13" y="14" width="26" height="18" rx="4"/><g fill="#120d09"><circle cx="-9" cy="2" r="7"/><circle cx="9" cy="2" r="7"/><path d="M0 9l-4 9h8z"/></g></g><g stroke="#d9cfbd" stroke-width="2" fill="none" opacity=".6"><path d="M0 0L170 170M0 60Q50 55 55 0M0 120Q100 105 115 0M1440 0L1270 170M1440 60Q1390 55 1385 0M1440 120Q1340 105 1325 0"/></g></svg></div>
+    <div class="torchlight"></div>
   </div>
 
-  <script>
-    const chat = document.getElementById("chat");
-    const input = document.getElementById("input");
-    const button = document.getElementById("send");
+  <div class="console-shell">
+    <header class="console-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 10 L7 4 L11.5 8 H16.5 L21 4 L23 10 V18 C23 21.5 19.5 24 14 24 C8.5 24 5 21.5 5 18 Z"></path>
+            <path d="M10 14 L12 15.5 L10 17"></path>
+            <path d="M18 14 L16 15.5 L18 17"></path>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <h1 class="brand-title">Chatbot</h1>
+          <p class="brand-subtitle">Ask anything you want</p>
+        </div>
+      </div>
+      <div class="header-badge" aria-label="Mode: Source Q&amp;A only">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>SOURCE ONLY</span>
+      </div>
+    </header>
 
-    // One id per page load = one chat. Refreshing the page starts a new chat.
-    const sessionId = crypto.randomUUID();
+    <main class="console-main">
+      <section id="empty-state" class="empty-state" aria-label="Welcome">
+        <div class="meme-sticker" aria-hidden="true">
+          <span class="sticker-tag">tl;dr engine</span>
+          <span class="sticker-sep">/</span>
+          <span class="sticker-note">no fluff, just the source</span>
+        </div>
+        <h2 class="empty-title">Ask anything you want</h2>
+        <p class="empty-description">
+          Ask anything about your source, or launch straight in with one of these prompts.
+        </p>
+        <div class="example-list" role="group" aria-label="Example questions">
+          <button type="button" class="example-btn" data-question="What is the main topic covered in this source?">
+            <span class="example-chip" aria-hidden="true">01</span>
+            <span>What is the main topic covered in this source?</span>
+          </button>
+          <button type="button" class="example-btn" data-question="Summarize the key concepts explained in the source.">
+            <span class="example-chip" aria-hidden="true">02</span>
+            <span>Summarize the key concepts explained in the source.</span>
+          </button>
+          <button type="button" class="example-btn" data-question="What practical examples are discussed in the source?">
+            <span class="example-chip" aria-hidden="true">03</span>
+            <span>What practical examples are discussed in the source?</span>
+          </button>
+        </div>
+      </section>
 
-    function addMessage(text, who) {
-      const div = document.createElement("div");
-      div.className = "msg " + who;
-      div.textContent = text;
-      chat.appendChild(div);
-      chat.scrollTop = chat.scrollHeight;
-      return div;
-    }
+      <div id="chat" class="chat-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation"></div>
+    </main>
 
-    async function send() {
-      const message = input.value.trim();
-      if (!message) return;
-
-      addMessage(message, "user");
-      input.value = "";
-      button.disabled = true;
-      const reply = addMessage("Thinking...", "bot");
-
-      try {
-        const response = await fetch("/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: message, session_id: sessionId })
-        });
-        if (!response.ok) throw new Error("Server error " + response.status);
-        const data = await response.json();
-        reply.textContent = data.answer;
-      } catch (error) {
-        reply.textContent = "Error: " + error.message;
-      }
-
-      button.disabled = false;
-      input.focus();
-    }
-
-    button.addEventListener("click", send);
-    input.addEventListener("keydown", (e) => { if (e.key === "Enter") send(); });
-  </script>
+    <footer class="console-footer">
+      <form id="composer" class="composer" novalidate>
+        <label for="input" class="sr-only">Ask anything you want</label>
+        <textarea
+          id="input"
+          class="composer-input"
+          rows="1"
+          placeholder="Ask anything you want..."
+          aria-label="Ask anything you want"
+        ></textarea>
+        <button id="send" class="send-btn" type="submit" aria-label="Send question">
+          <span class="send-label">Send</span>
+          <svg class="send-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 10h11"></path>
+            <path d="m11 5 5 5-5 5"></path>
+          </svg>
+        </button>
+      </form>
+      <p class="composer-hint">
+        <kbd>Enter</kbd> sends · <kbd>Shift</kbd>+<kbd>Enter</kbd> adds a line · answers stay strictly in the source
+      </p>
+    </footer>
+  </div>
+  <canvas id="boom" aria-hidden="true"></canvas>
 </body>
 </html>
